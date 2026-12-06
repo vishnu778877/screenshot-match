@@ -10,33 +10,349 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArrivalsRouteImport } from './routes/arrivals'
+import { Route as BookingsRouteImport } from './routes/bookings'
+import { Route as DecisionsRouteImport } from './routes/decisions'
+import { Route as DeparturesRouteImport } from './routes/departures'
+import { Route as DesignRouteImport } from './routes/design'
+import { Route as GuestsRouteImport } from './routes/guests'
+import { Route as InHouseRouteImport } from './routes/in-house'
+import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as MoneyRouteImport } from './routes/money'
+import { Route as NoPermissionRouteImport } from './routes/no-permission'
+import { Route as PreferencesRouteImport } from './routes/preferences'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as RoomsRouteImport } from './routes/rooms'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as TodayRouteImport } from './routes/today'
+import { Route as SettingsAiRouteImport } from './routes/settings.ai'
+import { Route as SettingsAiImportRouteImport } from './routes/settings.ai-import'
+import { Route as SettingsAuditLogRouteImport } from './routes/settings.audit-log'
+import { Route as SettingsPropertyRouteImport } from './routes/settings.property'
+import { Route as SettingsRoomTypesRouteImport } from './routes/settings.room-types'
+import { Route as SettingsRoomsRouteImport } from './routes/settings.rooms'
+import { Route as SettingsSecurityRouteImport } from './routes/settings.security'
+import { Route as SettingsTenantRouteImport } from './routes/settings.tenant'
+import { Route as SettingsUsersRouteImport } from './routes/settings.users'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArrivalsRoute = ArrivalsRouteImport.update({
+  id: '/arrivals',
+  path: '/arrivals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingsRoute = BookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionsRoute = DecisionsRouteImport.update({
+  id: '/decisions',
+  path: '/decisions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeparturesRoute = DeparturesRouteImport.update({
+  id: '/departures',
+  path: '/departures',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignRoute = DesignRouteImport.update({
+  id: '/design',
+  path: '/design',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuestsRoute = GuestsRouteImport.update({
+  id: '/guests',
+  path: '/guests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InHouseRoute = InHouseRouteImport.update({
+  id: '/in-house',
+  path: '/in-house',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoneyRoute = MoneyRouteImport.update({
+  id: '/money',
+  path: '/money',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoPermissionRoute = NoPermissionRouteImport.update({
+  id: '/no-permission',
+  path: '/no-permission',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreferencesRoute = PreferencesRouteImport.update({
+  id: '/preferences',
+  path: '/preferences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsRoute = RoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TodayRoute = TodayRouteImport.update({
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsAiRoute = SettingsAiRouteImport.update({
+  id: '/settings/ai',
+  path: '/settings/ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsAiImportRoute = SettingsAiImportRouteImport.update({
+  id: '/settings/ai-import',
+  path: '/settings/ai-import',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsAuditLogRoute = SettingsAuditLogRouteImport.update({
+  id: '/settings/audit-log',
+  path: '/settings/audit-log',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsPropertyRoute = SettingsPropertyRouteImport.update({
+  id: '/settings/property',
+  path: '/settings/property',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoomTypesRoute = SettingsRoomTypesRouteImport.update({
+  id: '/settings/room-types',
+  path: '/settings/room-types',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoomsRoute = SettingsRoomsRouteImport.update({
+  id: '/settings/rooms',
+  path: '/settings/rooms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsSecurityRoute = SettingsSecurityRouteImport.update({
+  id: '/settings/security',
+  path: '/settings/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsTenantRoute = SettingsTenantRouteImport.update({
+  id: '/settings/tenant',
+  path: '/settings/tenant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsUsersRoute = SettingsUsersRouteImport.update({
+  id: '/settings/users',
+  path: '/settings/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/arrivals': typeof ArrivalsRoute
+  '/bookings': typeof BookingsRoute
+  '/decisions': typeof DecisionsRoute
+  '/departures': typeof DeparturesRoute
+  '/design': typeof DesignRoute
+  '/guests': typeof GuestsRoute
+  '/in-house': typeof InHouseRoute
+  '/insights': typeof InsightsRoute
+  '/money': typeof MoneyRoute
+  '/no-permission': typeof NoPermissionRoute
+  '/preferences': typeof PreferencesRoute
+  '/pricing': typeof PricingRoute
+  '/rooms': typeof RoomsRoute
+  '/sign-in': typeof SignInRoute
+  '/today': typeof TodayRoute
+  '/settings/ai': typeof SettingsAiRoute
+  '/settings/ai-import': typeof SettingsAiImportRoute
+  '/settings/audit-log': typeof SettingsAuditLogRoute
+  '/settings/property': typeof SettingsPropertyRoute
+  '/settings/room-types': typeof SettingsRoomTypesRoute
+  '/settings/rooms': typeof SettingsRoomsRoute
+  '/settings/security': typeof SettingsSecurityRoute
+  '/settings/tenant': typeof SettingsTenantRoute
+  '/settings/users': typeof SettingsUsersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/arrivals': typeof ArrivalsRoute
+  '/bookings': typeof BookingsRoute
+  '/decisions': typeof DecisionsRoute
+  '/departures': typeof DeparturesRoute
+  '/design': typeof DesignRoute
+  '/guests': typeof GuestsRoute
+  '/in-house': typeof InHouseRoute
+  '/insights': typeof InsightsRoute
+  '/money': typeof MoneyRoute
+  '/no-permission': typeof NoPermissionRoute
+  '/preferences': typeof PreferencesRoute
+  '/pricing': typeof PricingRoute
+  '/rooms': typeof RoomsRoute
+  '/sign-in': typeof SignInRoute
+  '/today': typeof TodayRoute
+  '/settings/ai': typeof SettingsAiRoute
+  '/settings/ai-import': typeof SettingsAiImportRoute
+  '/settings/audit-log': typeof SettingsAuditLogRoute
+  '/settings/property': typeof SettingsPropertyRoute
+  '/settings/room-types': typeof SettingsRoomTypesRoute
+  '/settings/rooms': typeof SettingsRoomsRoute
+  '/settings/security': typeof SettingsSecurityRoute
+  '/settings/tenant': typeof SettingsTenantRoute
+  '/settings/users': typeof SettingsUsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/arrivals': typeof ArrivalsRoute
+  '/bookings': typeof BookingsRoute
+  '/decisions': typeof DecisionsRoute
+  '/departures': typeof DeparturesRoute
+  '/design': typeof DesignRoute
+  '/guests': typeof GuestsRoute
+  '/in-house': typeof InHouseRoute
+  '/insights': typeof InsightsRoute
+  '/money': typeof MoneyRoute
+  '/no-permission': typeof NoPermissionRoute
+  '/preferences': typeof PreferencesRoute
+  '/pricing': typeof PricingRoute
+  '/rooms': typeof RoomsRoute
+  '/sign-in': typeof SignInRoute
+  '/today': typeof TodayRoute
+  '/settings/ai': typeof SettingsAiRoute
+  '/settings/ai-import': typeof SettingsAiImportRoute
+  '/settings/audit-log': typeof SettingsAuditLogRoute
+  '/settings/property': typeof SettingsPropertyRoute
+  '/settings/room-types': typeof SettingsRoomTypesRoute
+  '/settings/rooms': typeof SettingsRoomsRoute
+  '/settings/security': typeof SettingsSecurityRoute
+  '/settings/tenant': typeof SettingsTenantRoute
+  '/settings/users': typeof SettingsUsersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/arrivals'
+    | '/bookings'
+    | '/decisions'
+    | '/departures'
+    | '/design'
+    | '/guests'
+    | '/in-house'
+    | '/insights'
+    | '/money'
+    | '/no-permission'
+    | '/preferences'
+    | '/pricing'
+    | '/rooms'
+    | '/sign-in'
+    | '/today'
+    | '/settings/ai'
+    | '/settings/ai-import'
+    | '/settings/audit-log'
+    | '/settings/property'
+    | '/settings/room-types'
+    | '/settings/rooms'
+    | '/settings/security'
+    | '/settings/tenant'
+    | '/settings/users'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/arrivals'
+    | '/bookings'
+    | '/decisions'
+    | '/departures'
+    | '/design'
+    | '/guests'
+    | '/in-house'
+    | '/insights'
+    | '/money'
+    | '/no-permission'
+    | '/preferences'
+    | '/pricing'
+    | '/rooms'
+    | '/sign-in'
+    | '/today'
+    | '/settings/ai'
+    | '/settings/ai-import'
+    | '/settings/audit-log'
+    | '/settings/property'
+    | '/settings/room-types'
+    | '/settings/rooms'
+    | '/settings/security'
+    | '/settings/tenant'
+    | '/settings/users'
+  id:
+    | '__root__'
+    | '/'
+    | '/arrivals'
+    | '/bookings'
+    | '/decisions'
+    | '/departures'
+    | '/design'
+    | '/guests'
+    | '/in-house'
+    | '/insights'
+    | '/money'
+    | '/no-permission'
+    | '/preferences'
+    | '/pricing'
+    | '/rooms'
+    | '/sign-in'
+    | '/today'
+    | '/settings/ai'
+    | '/settings/ai-import'
+    | '/settings/audit-log'
+    | '/settings/property'
+    | '/settings/room-types'
+    | '/settings/rooms'
+    | '/settings/security'
+    | '/settings/tenant'
+    | '/settings/users'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArrivalsRoute: typeof ArrivalsRoute
+  BookingsRoute: typeof BookingsRoute
+  DecisionsRoute: typeof DecisionsRoute
+  DeparturesRoute: typeof DeparturesRoute
+  DesignRoute: typeof DesignRoute
+  GuestsRoute: typeof GuestsRoute
+  InHouseRoute: typeof InHouseRoute
+  InsightsRoute: typeof InsightsRoute
+  MoneyRoute: typeof MoneyRoute
+  NoPermissionRoute: typeof NoPermissionRoute
+  PreferencesRoute: typeof PreferencesRoute
+  PricingRoute: typeof PricingRoute
+  RoomsRoute: typeof RoomsRoute
+  SignInRoute: typeof SignInRoute
+  TodayRoute: typeof TodayRoute
+  SettingsAiRoute: typeof SettingsAiRoute
+  SettingsAiImportRoute: typeof SettingsAiImportRoute
+  SettingsAuditLogRoute: typeof SettingsAuditLogRoute
+  SettingsPropertyRoute: typeof SettingsPropertyRoute
+  SettingsRoomTypesRoute: typeof SettingsRoomTypesRoute
+  SettingsRoomsRoute: typeof SettingsRoomsRoute
+  SettingsSecurityRoute: typeof SettingsSecurityRoute
+  SettingsTenantRoute: typeof SettingsTenantRoute
+  SettingsUsersRoute: typeof SettingsUsersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +364,203 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/arrivals': {
+      id: '/arrivals'
+      path: '/arrivals'
+      fullPath: '/arrivals'
+      preLoaderRoute: typeof ArrivalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookings': {
+      id: '/bookings'
+      path: '/bookings'
+      fullPath: '/bookings'
+      preLoaderRoute: typeof BookingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decisions': {
+      id: '/decisions'
+      path: '/decisions'
+      fullPath: '/decisions'
+      preLoaderRoute: typeof DecisionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/departures': {
+      id: '/departures'
+      path: '/departures'
+      fullPath: '/departures'
+      preLoaderRoute: typeof DeparturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design': {
+      id: '/design'
+      path: '/design'
+      fullPath: '/design'
+      preLoaderRoute: typeof DesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guests': {
+      id: '/guests'
+      path: '/guests'
+      fullPath: '/guests'
+      preLoaderRoute: typeof GuestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/in-house': {
+      id: '/in-house'
+      path: '/in-house'
+      fullPath: '/in-house'
+      preLoaderRoute: typeof InHouseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/money': {
+      id: '/money'
+      path: '/money'
+      fullPath: '/money'
+      preLoaderRoute: typeof MoneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/no-permission': {
+      id: '/no-permission'
+      path: '/no-permission'
+      fullPath: '/no-permission'
+      preLoaderRoute: typeof NoPermissionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preferences': {
+      id: '/preferences'
+      path: '/preferences'
+      fullPath: '/preferences'
+      preLoaderRoute: typeof PreferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms': {
+      id: '/rooms'
+      path: '/rooms'
+      fullPath: '/rooms'
+      preLoaderRoute: typeof RoomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/today': {
+      id: '/today'
+      path: '/today'
+      fullPath: '/today'
+      preLoaderRoute: typeof TodayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/ai': {
+      id: '/settings/ai'
+      path: '/settings/ai'
+      fullPath: '/settings/ai'
+      preLoaderRoute: typeof SettingsAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/ai-import': {
+      id: '/settings/ai-import'
+      path: '/settings/ai-import'
+      fullPath: '/settings/ai-import'
+      preLoaderRoute: typeof SettingsAiImportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/audit-log': {
+      id: '/settings/audit-log'
+      path: '/settings/audit-log'
+      fullPath: '/settings/audit-log'
+      preLoaderRoute: typeof SettingsAuditLogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/property': {
+      id: '/settings/property'
+      path: '/settings/property'
+      fullPath: '/settings/property'
+      preLoaderRoute: typeof SettingsPropertyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/room-types': {
+      id: '/settings/room-types'
+      path: '/settings/room-types'
+      fullPath: '/settings/room-types'
+      preLoaderRoute: typeof SettingsRoomTypesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/rooms': {
+      id: '/settings/rooms'
+      path: '/settings/rooms'
+      fullPath: '/settings/rooms'
+      preLoaderRoute: typeof SettingsRoomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/security': {
+      id: '/settings/security'
+      path: '/settings/security'
+      fullPath: '/settings/security'
+      preLoaderRoute: typeof SettingsSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/tenant': {
+      id: '/settings/tenant'
+      path: '/settings/tenant'
+      fullPath: '/settings/tenant'
+      preLoaderRoute: typeof SettingsTenantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/users': {
+      id: '/settings/users'
+      path: '/settings/users'
+      fullPath: '/settings/users'
+      preLoaderRoute: typeof SettingsUsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArrivalsRoute: ArrivalsRoute,
+  BookingsRoute: BookingsRoute,
+  DecisionsRoute: DecisionsRoute,
+  DeparturesRoute: DeparturesRoute,
+  DesignRoute: DesignRoute,
+  GuestsRoute: GuestsRoute,
+  InHouseRoute: InHouseRoute,
+  InsightsRoute: InsightsRoute,
+  MoneyRoute: MoneyRoute,
+  NoPermissionRoute: NoPermissionRoute,
+  PreferencesRoute: PreferencesRoute,
+  PricingRoute: PricingRoute,
+  RoomsRoute: RoomsRoute,
+  SignInRoute: SignInRoute,
+  TodayRoute: TodayRoute,
+  SettingsAiRoute: SettingsAiRoute,
+  SettingsAiImportRoute: SettingsAiImportRoute,
+  SettingsAuditLogRoute: SettingsAuditLogRoute,
+  SettingsPropertyRoute: SettingsPropertyRoute,
+  SettingsRoomTypesRoute: SettingsRoomTypesRoute,
+  SettingsRoomsRoute: SettingsRoomsRoute,
+  SettingsSecurityRoute: SettingsSecurityRoute,
+  SettingsTenantRoute: SettingsTenantRoute,
+  SettingsUsersRoute: SettingsUsersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

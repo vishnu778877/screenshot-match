@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,13 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Frontend foundation
+
+- Keep TanStack Start file routes and the shared root shell; the hosting template requires this framework rather than a separate React Router SPA.
+- Keep hotel fixtures, MSW handlers and presentation-only permissions separate from page components; this foundation has no database or backend authorization.
+- Enable future-phase navigation through `features.ts` without removing route files; phase flags must control discoverability, not route registration.
+- Keep OIDC browser-only and dynamically loaded, and obtain real staff permissions from `/api/v1/me`; mock role choices must never authorize a real service.
+- Use in-memory Zustand for preview interactions and preferences; no live hotel records are changed by preview actions.
