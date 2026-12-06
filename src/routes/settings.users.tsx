@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SectionPage } from "@/components/pms/section-page";
+import { UsersAdminPage } from "@/components/pms/admin/users-page";
+import { AdminOnly } from "@/components/pms/admin/shared";
 export const Route = createFileRoute("/settings/users")({
   head: () => ({
     meta: [
@@ -19,5 +20,9 @@ export const Route = createFileRoute("/settings/users")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <SectionPage title="Users & roles" kind="settings/users" />,
+  component: () => (
+    <AdminOnly>
+      <UsersAdminPage />
+    </AdminOnly>
+  ),
 });

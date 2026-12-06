@@ -153,6 +153,7 @@ export function CopilotPanel() {
           <ArrowRight />
         </Link>
       </Button>
+      <Button variant="outline" className="w-full mt-4" disabled title="Screen summaries are not available in Phase 0">Summarise this screen</Button>
     </aside>
   );
 }

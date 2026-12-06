@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Users, Plus, Search, AlertTriangle, ArrowRight, GitMerge } from "lucide-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,7 @@ import { settingsOptions } from "@/lib/pms/settings-api";
 import { guestBlank, type Guest, type GuestInput } from "@/lib/pms/workflow-model";
 import { ReservationDetail } from "./reservation-detail";
 import { Status } from "./shared";
+import { ListActions } from './list-actions';
 const guestFields = [
   "name",
   "email",
@@ -154,7 +155,7 @@ export function GuestMerge({ pair, onClose }: { pair: [Guest, Guest]; onClose: (
     </Dialog>
   );
 }
-export function GuestsPage() {
+export function GuestsPage({record}:{record?:string}) {
   const db = useOperations(),
     id = useWorkspace((s) => s.propertyId),
     { data: settings } = useSuspenseQuery(settingsOptions(id)),
@@ -167,6 +168,7 @@ export function GuestsPage() {
     [merge, setMerge] = useState<[Guest, Guest] | null>(null),
     [reservation, setReservation] = useState<string | null>(null);
   const guest = db.guests.find((g) => g.id === selected);
+  useEffect(()=>{if(record)setSelected(record);},[record]);
   const duplicates = db.guests.flatMap((a, i) =>
     db.guests
       .slice(i + 1)
@@ -187,10 +189,10 @@ export function GuestsPage() {
     <>
       <div className="page-title-row">
         <h1>Guests</h1>
-        <Button onClick={() => edit()}>
+        <div className="flex flex-wrap gap-2"><ListActions kind="guests" filters={{search}}/><Button onClick={() => edit()}>
           <Plus />
           New guest
-        </Button>
+        </Button></div>
       </div>
       <Tabs defaultValue="profiles">
         <TabsList>

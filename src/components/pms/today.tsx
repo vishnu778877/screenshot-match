@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { Sparkles, ArrowUpRight, LogIn, LogOut, BedDouble, CircleCheck } from "lucide-react";
@@ -244,6 +245,7 @@ export function GuestTable({ departure = false }: { departure?: boolean }) {
   );
 }
 export function TodayPage() {
+  const { t } = useTranslation();
   const role = useWorkspace((s) => s.role),
     id = useWorkspace((s) => s.propertyId),
     { data: user } = useQuery(meOptions(role)),
@@ -262,7 +264,7 @@ export function TodayPage() {
       .reduce((n, r) => n + r.stay.quantity, 0);
   return (
     <>
-      <h1>Good afternoon, {user?.name.split(" ")[0] ?? "Jordan"}.</h1>
+      <h1>{t("greeting", {name:user?.name.split(" ")[0] ?? "Jordan"})}.</h1>
       <SafeModeBanner />
       <AttentionPanel />
       <ShiftPanel />

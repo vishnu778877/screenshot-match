@@ -1,3 +1,4 @@
+import { AdminOnly } from "@/components/pms/admin/shared";
 import { createFileRoute } from "@tanstack/react-router";
 import { AiImportPage } from "@/components/pms/operations/ai-settings";
 import {
@@ -38,8 +39,8 @@ export const Route = createFileRoute("/settings/ai-import")({
   pendingComponent: OperationsLoading,
   errorComponent: OperationsError,
   component: () => (
-    <OperationsBoundary>
+    <AdminOnly>
       <AiImportPage />
-    </OperationsBoundary>
+    </AdminOnly>
   ),
 });

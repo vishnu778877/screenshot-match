@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { Role } from "@/mocks/fixtures";
+import type { Preferences } from './admin-model';
 interface WorkspaceState {
   propertyId: string;
   role: Role;
@@ -8,6 +9,13 @@ interface WorkspaceState {
   largeTouch: boolean;
   sidebarCollapsed: boolean;
   copilotOpen: boolean;
+  density: 'comfortable' | 'compact';
+  language: 'en' | 'fr' | 'de';
+  reducedMotion: boolean;
+  largerText: boolean;
+  defaultProperty: string;
+  landingPage: Preferences['landingPage'];
+  applyPreferences: (preferences: Preferences) => void;
   resolved: number[];
   dismissed: number[];
   setProperty: (id: string) => void;
@@ -28,6 +36,9 @@ export const useWorkspace = create<WorkspaceState>((set) => ({
   largeTouch: false,
   sidebarCollapsed: false,
   copilotOpen: true,
+  density: 'comfortable', language: 'en', reducedMotion: false, largerText: false,
+  defaultProperty: 'halden', landingPage: '/today',
+  applyPreferences: p => set({dark:p.theme==='dark',largeTouch:p.largeTouch,density:p.density,language:p.language,reducedMotion:p.reducedMotion,largerText:p.largerText,defaultProperty:p.defaultProperty,landingPage:p.landingPage,copilotOpen:p.copilotOpen}),
   resolved: [],
   dismissed: [],
   setProperty: (propertyId) => set({ propertyId, resolved: [], dismissed: [] }),

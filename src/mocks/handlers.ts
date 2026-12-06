@@ -3,10 +3,13 @@ import { properties, users, rooms, roomTypes } from "./fixtures";
 import { settingsHandlers } from "./settings-handlers";
 import { settingsDb } from "./settings-db";
 import { workflowHandlers } from "./workflow-handlers";
+import { adminHandlers } from './admin-handlers';
+import { mockIdentity } from './admin-db';
+import { exportHandlers } from './export-handlers';
 export const handlers = [
   http.get("*/api/v1/me", ({ request }) => {
-    const role = request.headers.get("X-Mock-Role") ?? "Front Desk";
-    return HttpResponse.json(users.find((u) => u.role === role) ?? users[0]);
+    const user = mockIdentity(request);
+    return user ? HttpResponse.json(user) : HttpResponse.json({title:'Account disabled',status:401,detail:'This staff account is disabled.'},{status:401});
   }),
   http.get("*/api/v1/properties", () =>
     HttpResponse.json(Object.values(settingsDb).map((db) => db.property)),
@@ -16,6 +19,8 @@ export const handlers = [
     return HttpResponse.json(id ? rooms.filter((r) => r.propertyId === id) : rooms);
   }),
   http.get("*/api/v1/room-types", () => HttpResponse.json(roomTypes)),
+  ...adminHandlers,
+  ...exportHandlers,
   ...workflowHandlers,
   ...settingsHandlers,
 ];

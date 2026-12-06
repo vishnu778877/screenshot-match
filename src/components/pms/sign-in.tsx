@@ -11,7 +11,12 @@ import {
 } from "@/components/ui/select";
 import { users, type Role } from "@/mocks/fixtures";
 import { useWorkspace } from "@/lib/pms/store";
-import { useMocks } from "@/lib/pms/queries";
+import { useMocks, startMocks } from "@/lib/pms/queries";
+import { settingsRequest } from "@/lib/pms/settings-api";
+import { preferenceOptions } from "@/lib/pms/admin-api";
+import type { Preferences } from "@/lib/pms/admin-model";
+import { apiClient } from "@/lib/pms/api-client";
+import type { Staff } from "@/mocks/fixtures";
 import { getOidcManager, oidcConfigured } from "@/lib/pms/oidc";
 export function SignInPage() {
   const [role, setRole] = useState<Role>("Front Desk");
@@ -26,7 +31,11 @@ export function SignInPage() {
       .then((m) => m.signinRedirectCallback())
       .then(async () => {
         setStaffRole("Front Desk");
-        await navigate({ to: "/today", replace: true });
+        const staff = await apiClient<Staff>('/api/v1/me');
+        const prefs = await apiClient<Preferences>('/api/v1/me/preferences');
+        useWorkspace.getState().applyPreferences(prefs);
+        useWorkspace.getState().setProperty(staff.propertyIds.includes(prefs.defaultProperty) ? prefs.defaultProperty : staff.propertyIds[0] ?? 'halden');
+        await navigate({ to: prefs.landingPage, replace: true });
       })
       .catch((e: unknown) =>
         setError(e instanceof Error ? e.message : "Sign-in could not be completed."),
@@ -39,7 +48,12 @@ export function SignInPage() {
     try {
       if (useMocks()) {
         setStaffRole(role);
-        await navigate({ to: "/today" });
+        await startMocks();
+        await apiClient<Staff>('/api/v1/me', {headers:{'X-Mock-Role':role}});
+        const prefs = await settingsRequest<Preferences>('/api/v1/me/preferences');
+        useWorkspace.getState().applyPreferences(prefs);
+        useWorkspace.getState().setProperty(prefs.defaultProperty);
+        await navigate({ to: prefs.landingPage });
       } else {
         const manager = await getOidcManager();
         await manager.signinRedirect();

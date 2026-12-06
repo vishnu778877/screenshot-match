@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { BedDouble, Radio, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,8 @@ import { settingsOptions } from "@/lib/pms/settings-api";
 import { useOperations, useOperationWrite } from "@/lib/pms/workflow-api";
 import { transitions, type RoomStatus } from "@/lib/pms/workflow-model";
 import { Status } from "./shared";
-export function RoomsBoard() {
+import { ListActions } from './list-actions';
+export function RoomsBoard({record}:{record?:string}) {
   const id = useWorkspace((s) => s.propertyId),
     db = useOperations(),
     { data: settings } = useSuspenseQuery(settingsOptions(id)),
@@ -41,14 +42,15 @@ export function RoomsBoard() {
     ...new Set(visible.map((r) => (group === "floor" ? String(r.floor) : r.roomTypeId))),
   ].sort();
   const room = db.board.find((r) => r.id === selected);
+  useEffect(()=>{if(record){const r=db.board.find(r=>r.id===record);if(r){setSelected(record);setNewStatus(transitions[r.status][0]??'Dirty');}}},[record]);
   return (
     <>
       <div className="page-title-row">
         <h1>Rooms</h1>
-        <span className="status-chip success">
+        <div className="flex flex-wrap gap-2"><ListActions kind="rooms" filters={{search,type:type==='all'?'':type,status:status==='all'?'':status,reserved:reserved==='all'?'':reserved}}/><span className="status-chip success">
           <Radio size={12} />
           Live status
-        </span>
+        </span></div>
       </div>
       <div className="room-summary">
         {settings.roomTypes.map((type) => {

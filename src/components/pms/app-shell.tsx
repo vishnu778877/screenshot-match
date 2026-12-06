@@ -51,9 +51,13 @@ import { propertyListOptions } from "@/lib/pms/settings-api";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { workspaceOptions, useLiveUpdates } from "@/lib/pms/workflow-api";
 import { OperationsBoundary } from "./operations/shared";
-import { PhraseResults } from "./operations/phrase-results";
+import { CommandPalette } from "./command-palette";
+import { preferenceOptions } from "@/lib/pms/admin-api";
+import i18n from "@/lib/pms/i18n";
+import { useTranslation } from "react-i18next";
 export function AppShell({ children }: { children: ReactNode }) {
   const s = useWorkspace();
+  const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -61,7 +65,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [realReady, setRealReady] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [search, setSearch] = useState("");
+
   const [notifications, setNotifications] = useState(false);
   const [read, setRead] = useState(false);
   const {
@@ -76,6 +80,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     ...propertyListOptions(),
     enabled: hydrated && !s.signedOut && (useMocks() || realReady),
   });
+  const { data: personalPreferences } = useQuery({
+    ...preferenceOptions(s.role),
+    enabled: hydrated && !s.signedOut && Boolean(user) && (useMocks() || realReady),
+  });
+  useEffect(() => {
+    if (personalPreferences) s.applyPreferences(personalPreferences);
+  }, [personalPreferences, s.applyPreferences]);
   const currentProperties = propertyRecords ?? properties;
   const property = currentProperties.find((p) => p.id === s.propertyId);
   const { data: operations } = useQuery({
@@ -115,13 +126,18 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", s.dark);
     document.documentElement.classList.toggle("large-touch", s.largeTouch);
-  }, [s.dark, s.largeTouch]);
+    document.documentElement.classList.toggle("compact-density", s.density === "compact");
+    document.documentElement.classList.toggle("reduce-motion", s.reducedMotion);
+    document.documentElement.classList.toggle("larger-text", s.largerText);
+    document.documentElement.lang = s.language;
+    void i18n.changeLanguage(s.language);
+  }, [s.dark, s.largeTouch, s.density, s.reducedMotion, s.largerText, s.language]);
   useEffect(() => {
     setMobile(false);
   }, [location.pathname]);
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchOpen((v) => !v);
       }
@@ -130,6 +146,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", handler);
   }, []);
   if (location.pathname === "/sign-in") return <>{children}</>;
+  if (location.pathname === "/print") return <main className="print-workspace">{children}</main>;
   if (!useMocks() && !realReady)
     return (
       <div className="signin">
@@ -151,15 +168,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </div>
     );
-  const searchItems = navigation
-    .flatMap<NavigationItem>((group) => [...group.items])
-    .filter(
-      (item) =>
-        isFeatureEnabled(item.phase) && item.label.toLowerCase().includes(search.toLowerCase()),
-    );
   return (
     <>
       <header className="topbar">
+        <a href="#workspace-content" className="skip-link">
+          Skip to main content
+        </a>
         <Button
           variant="ghost"
           size="icon"
@@ -206,7 +220,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           aria-label="Search workspace"
         >
           <Sparkles size={17} className="text-copilot" />
-          <span>Search, ask or tell…</span>
+          <span>{t("Search, ask or tell…")}</span>
           <kbd>⌘K</kbd>
         </Button>
         <Popover>
@@ -314,7 +328,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           {navigation.map((group) => (
             <div className="nav-section" key={group.label}>
-              {!s.sidebarCollapsed && <div className="nav-label">{group.label}</div>}
+              {!s.sidebarCollapsed && <div className="nav-label">{t(group.label)}</div>}
               {group.items
                 .filter((item) => isFeatureEnabled(item.phase))
                 .map((item) => (
@@ -329,7 +343,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <item.icon />
                     {!s.sidebarCollapsed && (
                       <>
-                        <span>{item.label}</span>
+                        <span>{t(item.label)}</span>
                         {"count" in item && (
                           <span
                             className={
@@ -363,7 +377,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {!s.sidebarCollapsed && <span>Halden workspace</span>}
           </div>
         </aside>
-        <main className="workspace">
+        <main className="workspace" id="workspace-content" tabIndex={-1}>
           {isError && (
             <div className="flex items-center justify-between mb-4 text-destructive text-sm">
               Staff details couldn’t be loaded.
@@ -384,48 +398,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </main>
       </div>
-      <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Search workspace</DialogTitle>
-            <DialogDescription>Pages and hotel operations</DialogDescription>
-          </DialogHeader>
-          <div className="relative">
-            <Search className="absolute left-3 top-3 text-muted-foreground" size={16} />
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search pages or arrivals tomorrow deluxe…"
-              className="pl-9"
-              autoFocus
-            />
-          </div>
-          <PhraseResults
-            text={search}
-            businessDate={property?.businessDate ?? "2026-11-26"}
-            onClose={() => setSearchOpen(false)}
-          />
-          <div className="max-h-80 overflow-y-auto">
-            {searchItems.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="search-result"
-                onClick={() => setSearchOpen(false)}
-              >
-                <span className="flex gap-3 items-center">
-                  <item.icon size={16} />
-                  {item.label}
-                </span>
-                <span className="text-xs text-muted-foreground">Open</span>
-              </Link>
-            ))}
-            {searchItems.length === 0 && (
-              <p className="p-6 text-center text-muted-foreground">No results for “{search}”</p>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
+      <CommandPalette
+        open={searchOpen}
+        onOpenChange={setSearchOpen}
+        businessDate={property?.businessDate ?? "2026-11-26"}
+      />
       <Sheet open={notifications} onOpenChange={setNotifications}>
         <SheetContent>
           <SheetHeader>

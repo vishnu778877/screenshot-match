@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AiSettingsPage } from "@/components/pms/operations/ai-settings";
+import { AiPolicyPage } from "@/components/pms/admin/ai-policy";
+import { AdminOnly } from "@/components/pms/admin/shared";
 import {
   OperationsBoundary,
   OperationsLoading,
@@ -37,7 +38,9 @@ export const Route = createFileRoute("/settings/ai")({
   errorComponent: OperationsError,
   component: () => (
     <OperationsBoundary>
-      <AiSettingsPage />
+      <AdminOnly>
+        <AiPolicyPage />
+      </AdminOnly>
     </OperationsBoundary>
   ),
 });

@@ -1,6 +1,7 @@
 import { http, HttpResponse } from "msw";
 import { z } from "zod";
 import { settingsDb } from "./settings-db";
+import { addAudit } from './admin-db';
 import {
   propertySchema,
   roomTypeSchema,
@@ -61,7 +62,9 @@ async function write(
   } catch {
     return fieldProblem({ _form: "Invalid JSON body" }, 400);
   }
+  const before = structuredClone(db);
   const response = action(db, body);
+  if (response.ok) addAudit(propertyId, request.headers.get('X-Staff-Name') ?? request.headers.get('X-Mock-Role') ?? 'Staff', 'Property settings', new URL(request.url).pathname.split('/').at(-1) ?? propertyId, request.method, before, db);
   if (response.ok)
     idempotency.set(`${propertyId}:${key}`, {
       signature,

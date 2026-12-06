@@ -1,6 +1,7 @@
 import { http, HttpResponse } from "msw";
 import { z } from "zod";
 import { settingsDb } from "./settings-db";
+import { addAudit } from './admin-db';
 import { fieldProblem } from "./settings-handlers";
 import {
   workflowDb,
@@ -85,7 +86,18 @@ async function write(
   } catch {
     return fieldProblem({ _form: "Invalid request" }, 400);
   }
+  const before = structuredClone(db);
   const response = action(db, body);
+  if (response.ok) {
+    const path = new URL(request.url).pathname;
+    const category = path.includes('/reservations') ? 'Reservation' : path.includes('/guests') ? 'Guest' : path.includes('/rooms') ? 'Room' : 'AI activity';
+    const segments=path.split('/');
+    const resource=category==='Reservation'?'reservations':category==='Guest'?'guests':category==='Room'?'rooms':'decisions';
+    const responseData:unknown=await response.clone().json();
+    const resultId=responseData&&typeof responseData==='object'&&'id' in responseData&&typeof responseData.id==='string'?responseData.id:null;
+    const recordId=segments[segments.indexOf(resource)+1]??resultId??id;
+    addAudit(id, request.headers.get('X-Staff-Name') ?? 'Staff', category, recordId, request.method, before, db);
+  }
   replay.set(`${id}:${key}`, {
     signature,
     text: await response.clone().text(),

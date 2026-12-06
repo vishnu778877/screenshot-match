@@ -35,9 +35,6 @@ export const Route = createFileRoute("/guests")({
   },
   pendingComponent: OperationsLoading,
   errorComponent: OperationsError,
-  component: () => (
-    <OperationsBoundary>
-      <GuestsPage />
-    </OperationsBoundary>
-  ),
+  validateSearch: (s: Record<string,unknown>): {record?:string;newReservation?:boolean;view?:string} => ({...(typeof s['record']==='string'?{record:s['record']}:{}),...(s['newReservation']===true||s['newReservation']==='true'?{newReservation:true}:{}),...(typeof s['view']==='string'?{view:s['view']}: {})}),
+  component: () => { const s=Route.useSearch(); return <OperationsBoundary><GuestsPage {...s}/></OperationsBoundary>; },
 });

@@ -1,4 +1,6 @@
+import { useWorkspace } from "@/lib/pms/store";
 import { createFileRoute } from "@tanstack/react-router";
+import { OperationsBoundary } from "@/components/pms/operations/shared";
 import { PreferencesPage } from "@/components/pms/preferences";
 export const Route = createFileRoute("/preferences")({
   head: () => ({
@@ -14,5 +16,9 @@ export const Route = createFileRoute("/preferences")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: PreferencesPage,
+  component: () => (
+    <OperationsBoundary>
+      <PreferencesPage key={useWorkspace.getState().role} />
+    </OperationsBoundary>
+  ),
 });

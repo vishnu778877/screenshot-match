@@ -22,6 +22,7 @@ import { Route as MoneyRouteImport } from './routes/money'
 import { Route as NoPermissionRouteImport } from './routes/no-permission'
 import { Route as PreferencesRouteImport } from './routes/preferences'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrintRouteImport } from './routes/print'
 import { Route as RoomsRouteImport } from './routes/rooms'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as TodayRouteImport } from './routes/today'
@@ -100,6 +101,11 @@ const PreferencesRoute = PreferencesRouteImport.update({
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrintRoute = PrintRouteImport.update({
+  id: '/print',
+  path: '/print',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoomsRoute = RoomsRouteImport.update({
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/no-permission': typeof NoPermissionRoute
   '/preferences': typeof PreferencesRoute
   '/pricing': typeof PricingRoute
+  '/print': typeof PrintRoute
   '/rooms': typeof RoomsRoute
   '/sign-in': typeof SignInRoute
   '/today': typeof TodayRoute
@@ -216,6 +223,7 @@ export interface FileRoutesByTo {
   '/no-permission': typeof NoPermissionRoute
   '/preferences': typeof PreferencesRoute
   '/pricing': typeof PricingRoute
+  '/print': typeof PrintRoute
   '/rooms': typeof RoomsRoute
   '/sign-in': typeof SignInRoute
   '/today': typeof TodayRoute
@@ -246,6 +254,7 @@ export interface FileRoutesById {
   '/no-permission': typeof NoPermissionRoute
   '/preferences': typeof PreferencesRoute
   '/pricing': typeof PricingRoute
+  '/print': typeof PrintRoute
   '/rooms': typeof RoomsRoute
   '/sign-in': typeof SignInRoute
   '/today': typeof TodayRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/no-permission'
     | '/preferences'
     | '/pricing'
+    | '/print'
     | '/rooms'
     | '/sign-in'
     | '/today'
@@ -306,6 +316,7 @@ export interface FileRouteTypes {
     | '/no-permission'
     | '/preferences'
     | '/pricing'
+    | '/print'
     | '/rooms'
     | '/sign-in'
     | '/today'
@@ -335,6 +346,7 @@ export interface FileRouteTypes {
     | '/no-permission'
     | '/preferences'
     | '/pricing'
+    | '/print'
     | '/rooms'
     | '/sign-in'
     | '/today'
@@ -365,6 +377,7 @@ export interface RootRouteChildren {
   NoPermissionRoute: typeof NoPermissionRoute
   PreferencesRoute: typeof PreferencesRoute
   PricingRoute: typeof PricingRoute
+  PrintRoute: typeof PrintRoute
   RoomsRoute: typeof RoomsRoute
   SignInRoute: typeof SignInRoute
   TodayRoute: typeof TodayRoute
@@ -472,6 +485,13 @@ declare module '@tanstack/react-router' {
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/print': {
+      id: '/print'
+      path: '/print'
+      fullPath: '/print'
+      preLoaderRoute: typeof PrintRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rooms': {
@@ -589,6 +609,7 @@ const rootRouteChildren: RootRouteChildren = {
   NoPermissionRoute: NoPermissionRoute,
   PreferencesRoute: PreferencesRoute,
   PricingRoute: PricingRoute,
+  PrintRoute: PrintRoute,
   RoomsRoute: RoomsRoute,
   SignInRoute: SignInRoute,
   TodayRoute: TodayRoute,

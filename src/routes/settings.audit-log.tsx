@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SectionPage } from "@/components/pms/section-page";
+import { AuditAdminPage } from "@/components/pms/admin/audit-page";
+import { AdminOnly } from "@/components/pms/admin/shared";
 export const Route = createFileRoute("/settings/audit-log")({
   head: () => ({
     meta: [
@@ -17,5 +18,9 @@ export const Route = createFileRoute("/settings/audit-log")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <SectionPage title="Audit log" kind="settings/audit-log" />,
+  component: () => (
+    <AdminOnly>
+      <AuditAdminPage />
+    </AdminOnly>
+  ),
 });

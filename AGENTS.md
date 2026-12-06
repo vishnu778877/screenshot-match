@@ -43,3 +43,6 @@ use the editor.
 - Keep operational records and capacity checks in the property-scoped mock workflow service; quotes and non-optimistic booking writes share inventory logic so competing bookings cannot oversell.
 - Treat AI output only as reviewable drafts and plain source text; approved mutations, quarantine release, guest merge and import each require explicit human confirmation.
 - Use a browser-only mock event subscription or the property event stream to invalidate Query data; close subscriptions on property changes to prevent cross-property updates.
+- Keep mock staff accounts, role definitions and role assignments separate; admin screens check the returned staff identity while real authorization remains the external API's responsibility.
+- Store mock per-user preferences and search history in the mock API and apply them through in-memory workspace state; do not persist hotel records or permissions in browser storage.
+- Route list exports through a filtered mock export endpoint and create real CSV/XLSX downloads in browser-only handlers; print confirmations and lists through the dedicated print route.

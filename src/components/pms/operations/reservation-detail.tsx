@@ -23,6 +23,8 @@ import { useOperations, useOperationWrite, freeRoomsOptions } from "@/lib/pms/wo
 import { settingsOptions } from "@/lib/pms/settings-api";
 import { ReservationForm } from "./reservation-form";
 import { PriceBreakdown, Status } from "./shared";
+import { Link } from '@tanstack/react-router';
+import { Printer } from 'lucide-react';
 export function ReservationDetail({
   reservationId,
   onClose,
@@ -74,6 +76,7 @@ export function ReservationDetail({
           <div className="mt-5">
             <Status value={r.status} />
             {guest?.vip && <span className="status-chip ai ml-2">VIP</span>}
+            <Button asChild variant="outline" size="sm" className="mt-3"><Link to="/print" search={{property:id,kind:r.status==='Cancelled'?'cancellation':'confirmation',record:r.id}}><Printer size={14}/>Print {r.status==='Cancelled'?'cancellation':'confirmation'}</Link></Button>
           </div>
           <section className="editor-section">
             <h3>Stay details</h3>

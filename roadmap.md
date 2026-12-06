@@ -17,6 +17,15 @@
 - [x] AI activity, quarantine, reviewed setup import and phrase search
 - [x] Rule tests and end-to-end browser verification
 
+# Admin settings and Phase 0 polish
+
+- [x] Admin-only users, role matrix, tenant limits, security and searchable audit log
+- [x] AI routing, guardrails, fixed booking approval and confirmed kill switch
+- [x] Per-user preferences and accessibility options
+- [x] Record search, quick actions, recents and saved searches
+- [x] Confirmation print views and filtered CSV/Excel exports
+- [x] Light/dark, accessibility, tests, browser verification and README
+
 # External dependencies
 
 - [ ] Live OIDC validation — waiting on provider authority/client ID and the existing staff API

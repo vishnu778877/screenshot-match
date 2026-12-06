@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSuspenseQuery, useQuery } from "@tanstack/react-query";
 import { CalendarDays, ChevronLeft, ChevronRight, Plus, Sparkles, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -36,6 +36,7 @@ import { shiftDate, type Stay, type BookingInput } from "@/lib/pms/workflow-mode
 import { ReservationForm } from "./reservation-form";
 import { ReservationDetail } from "./reservation-detail";
 import { PriceBreakdown, Status, SafeModeBanner } from "./shared";
+import { ListActions } from './list-actions';
 export function ReservationsList({
   day,
   onOpen,
@@ -71,6 +72,7 @@ export function ReservationsList({
   );
   return (
     <>
+      <ListActions kind={day ?? 'reservations'} filters={{search,status:status==='all'?'':status,type:type==='all'?'':type,from,to,...(day?{date:date??settings.property.businessDate}:{})}}/>
       <div className="operation-filters">
         <div className="relative">
           <Search size={15} className="absolute left-3 top-3 text-muted-foreground" />
@@ -496,7 +498,7 @@ function Availability({ onBook }: { onBook: (initial: BookingInput) => void }) {
     </>
   );
 }
-export function BookingsPage() {
+export function BookingsPage({record,newReservation,view}:{record?:string;newReservation?:boolean;view?:string}) {
   const db = useOperations(),
     role = useWorkspace((s) => s.role),
     { data: user } = useQuery(meOptions(role)),
@@ -507,6 +509,7 @@ export function BookingsPage() {
     [draft, setDraft] = useState(false),
     [text, setText] = useState(""),
     [draftDone, setDraftDone] = useState(false);
+  useEffect(()=>{if(record)setSelected(record);if(newReservation)setCreating(true);},[record,newReservation]);
   return (
     <>
       <div className="page-title-row">
@@ -539,7 +542,7 @@ export function BookingsPage() {
         </div>
       </div>
       <SafeModeBanner />
-      <Tabs defaultValue="availability">
+      <Tabs key={view} defaultValue={view === 'reservations' ? 'reservations' : 'availability'}>
         <TabsList>
           <TabsTrigger value="availability">Availability</TabsTrigger>
           <TabsTrigger value="reservations">Reservations</TabsTrigger>
