@@ -6,12 +6,12 @@ import { useWorkspace } from "@/lib/pms/store";
 export const Route = createFileRoute("/settings/rooms")({
   head: () => ({
     meta: [
-      { title: "Rooms · The Halden" },
+      { title: "Room inventory settings · The Halden" },
       {
         name: "description",
         content: "Rooms at The Halden. Hotel staff operations and daily property management.",
       },
-      { property: "og:title", content: "Rooms · The Halden" },
+      { property: "og:title", content: "Room inventory settings · The Halden" },
       {
         property: "og:description",
         content: "Rooms at The Halden. Hotel staff operations and daily property management.",

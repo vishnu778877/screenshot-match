@@ -67,5 +67,7 @@ export const settingItems = [
   ["Security", "/settings/security"],
   ["Audit log", "/settings/audit-log"],
   ["AI settings", "/settings/ai"],
+  ["AI activity ledger", "/settings/ai-activity"],
+  ["Quarantine", "/settings/quarantine"],
   ["AI setup import", "/settings/ai-import"],
 ] as const;

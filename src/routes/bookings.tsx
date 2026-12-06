@@ -1,5 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SectionPage } from "@/components/pms/section-page";
+import { BookingsPage } from "@/components/pms/operations/bookings-page";
+import {
+  OperationsBoundary,
+  OperationsLoading,
+  OperationsError,
+} from "@/components/pms/operations/shared";
+import { workspaceOptions } from "@/lib/pms/workflow-api";
+import { settingsOptions } from "@/lib/pms/settings-api";
+import { useWorkspace } from "@/lib/pms/store";
 export const Route = createFileRoute("/bookings")({
   head: () => ({
     meta: [
@@ -17,5 +25,19 @@ export const Route = createFileRoute("/bookings")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <SectionPage title="Bookings" kind="bookings" />,
+  loader: async ({ context }) => {
+    if (typeof window === "undefined") return;
+    const id = useWorkspace.getState().propertyId;
+    await Promise.all([
+      context.queryClient.ensureQueryData(workspaceOptions(id)),
+      context.queryClient.ensureQueryData(settingsOptions(id)),
+    ]);
+  },
+  pendingComponent: OperationsLoading,
+  errorComponent: OperationsError,
+  component: () => (
+    <OperationsBoundary>
+      <BookingsPage />
+    </OperationsBoundary>
+  ),
 });

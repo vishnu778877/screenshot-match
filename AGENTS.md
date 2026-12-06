@@ -40,3 +40,6 @@ use the editor.
 - Use in-memory Zustand for preview interactions and preferences; no live hotel records are changed by preview actions.
 - Keep settings records in a property-scoped MSW store, with shared Zod schemas and idempotency replay; mock edits must read back through the same API as live-mode edits.
 - Load editable settings through TanStack Query and invalidate property-scoped data after mutations; calendar prices are computed by the mock endpoint, not duplicated in the UI.
+- Keep operational records and capacity checks in the property-scoped mock workflow service; quotes and non-optimistic booking writes share inventory logic so competing bookings cannot oversell.
+- Treat AI output only as reviewable drafts and plain source text; approved mutations, quarantine release, guest merge and import each require explicit human confirmation.
+- Use a browser-only mock event subscription or the property event stream to invalidate Query data; close subscriptions on property changes to prevent cross-property updates.

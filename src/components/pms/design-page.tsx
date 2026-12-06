@@ -150,9 +150,9 @@ export function DesignPage() {
         <div className="max-w-sm">
           <SuggestionCard
             id={99}
-            title="Let Copilot assign rooms on its own?"
-            text="You approved 9 of its room assignments this week and changed none."
-            action="Set it up"
+            title="Review the unconfirmed suite option?"
+            text="Two suites are held for a conference. A person must approve releasing the hold."
+            action="Create draft"
             why="Recommendations are based on approved activity and room readiness."
           />
         </div>

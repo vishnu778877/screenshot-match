@@ -48,6 +48,10 @@ import { navigation, type NavigationItem } from "./navigation";
 import { isFeatureEnabled } from "@/lib/pms/features";
 import { CopilotPanel } from "./copilot";
 import { propertyListOptions } from "@/lib/pms/settings-api";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
+import { workspaceOptions, useLiveUpdates } from "@/lib/pms/workflow-api";
+import { OperationsBoundary } from "./operations/shared";
+import { PhraseResults } from "./operations/phrase-results";
 export function AppShell({ children }: { children: ReactNode }) {
   const s = useWorkspace();
   const location = useLocation();
@@ -74,6 +78,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   });
   const currentProperties = propertyRecords ?? properties;
   const property = currentProperties.find((p) => p.id === s.propertyId);
+  const { data: operations } = useQuery({
+    ...workspaceOptions(s.propertyId),
+    enabled: hydrated && !s.signedOut && (useMocks() || realReady),
+  });
+  const pendingApprovals = operations?.decisions.filter((d) => d.status === "Pending").length ?? 0;
+  useLiveUpdates(hydrated && !s.signedOut && (useMocks() || realReady));
   const allowedProperties = currentProperties.filter((p) => user?.propertyIds.includes(p.id));
   useEffect(() => {
     setHydrated(true);
@@ -199,18 +209,36 @@ export function AppShell({ children }: { children: ReactNode }) {
           <span>Search, ask or tell…</span>
           <kbd>⌘K</kbd>
         </Button>
-        <Button
-          variant="ghost"
-          className="copilot-status"
-          onClick={s.toggleCopilot}
-          aria-label={s.copilotOpen ? "Hide Copilot" : "Show Copilot"}
-          aria-pressed={s.copilotOpen}
-        >
-          <span className="status-dot" />
-          <span>
-            Copilot<span className="agent-count"> · 10 agents working · 1 paused</span>
-          </span>
-        </Button>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="ghost" className="copilot-status" aria-label="Copilot status">
+              <span className="status-dot" />
+              <span>
+                Copilot<span className="agent-count"> · {pendingApprovals} pending</span>
+              </span>
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent>
+            <h3 className="font-semibold mb-3">Copilot status</h3>
+            <p className="text-sm mb-2">
+              {operations?.aiEnabled && !operations.aiTripped
+                ? "AI on · human approval required"
+                : "Safe mode · manual work available"}
+            </p>
+            <p className="text-xs text-muted-foreground mb-4">
+              {operations?.aiEnabled && !operations.aiTripped
+                ? "3 active agents"
+                : "0 active agents"}{" "}
+              · {pendingApprovals} pending approvals
+            </p>
+            <Button variant="outline" className="w-full" onClick={s.toggleCopilot}>
+              {s.copilotOpen ? "Hide Copilot" : "Show Copilot"}
+            </Button>
+            <Button asChild variant="link" className="w-full mt-2">
+              <Link to="/decisions">Review Decisions</Link>
+            </Button>
+          </PopoverContent>
+        </Popover>
         <Button
           variant="ghost"
           size="icon"
@@ -308,7 +336,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                               item.label === "Decisions" ? "count-badge ml-auto" : "nav-count"
                             }
                           >
-                            {item.count}
+                            {item.label === "Decisions"
+                              ? pendingApprovals
+                              : (operations?.reservations.filter(
+                                  (r) =>
+                                    r.status !== "Cancelled" &&
+                                    r.stay.arrival === property?.businessDate,
+                                ).length ?? 0)}
                           </span>
                         )}
                       </>
@@ -342,7 +376,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="main-column">{children}</div>
             {s.copilotOpen && (
               <div className="pt-[43px]">
-                <CopilotPanel />
+                <OperationsBoundary>
+                  <CopilotPanel />
+                </OperationsBoundary>
               </div>
             )}
           </div>
@@ -359,11 +395,16 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search pages…"
+              placeholder="Search pages or arrivals tomorrow deluxe…"
               className="pl-9"
               autoFocus
             />
           </div>
+          <PhraseResults
+            text={search}
+            businessDate={property?.businessDate ?? "2026-11-26"}
+            onClose={() => setSearchOpen(false)}
+          />
           <div className="max-h-80 overflow-y-auto">
             {searchItems.map((item) => (
               <Link

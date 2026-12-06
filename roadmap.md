@@ -7,6 +7,16 @@
 - [x] Property tax with effective date
 - [x] Idempotent mock writes, field errors, tests and browser verification
 
+# Bookings, guests, rooms and approvals
+
+- [x] Availability quotes, reservation creation/edit/assignment/cancellation and concurrency guard
+- [x] Business-date arrivals and departures
+- [x] Guest profiles, duplicate comparison and confirmed merge
+- [x] Live room-status board and mock events
+- [x] Today, Decisions, contextual Copilot, draft-from-text and safe mode
+- [x] AI activity, quarantine, reviewed setup import and phrase search
+- [x] Rule tests and end-to-end browser verification
+
 # External dependencies
 
 - [ ] Live OIDC validation — waiting on provider authority/client ID and the existing staff API

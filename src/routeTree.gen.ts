@@ -26,9 +26,11 @@ import { Route as RoomsRouteImport } from './routes/rooms'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as TodayRouteImport } from './routes/today'
 import { Route as SettingsAiRouteImport } from './routes/settings.ai'
+import { Route as SettingsAiActivityRouteImport } from './routes/settings.ai-activity'
 import { Route as SettingsAiImportRouteImport } from './routes/settings.ai-import'
 import { Route as SettingsAuditLogRouteImport } from './routes/settings.audit-log'
 import { Route as SettingsPropertyRouteImport } from './routes/settings.property'
+import { Route as SettingsQuarantineRouteImport } from './routes/settings.quarantine'
 import { Route as SettingsRoomTypesRouteImport } from './routes/settings.room-types'
 import { Route as SettingsRoomsRouteImport } from './routes/settings.rooms'
 import { Route as SettingsSecurityRouteImport } from './routes/settings.security'
@@ -120,6 +122,11 @@ const SettingsAiRoute = SettingsAiRouteImport.update({
   path: '/settings/ai',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsAiActivityRoute = SettingsAiActivityRouteImport.update({
+  id: '/settings/ai-activity',
+  path: '/settings/ai-activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsAiImportRoute = SettingsAiImportRouteImport.update({
   id: '/settings/ai-import',
   path: '/settings/ai-import',
@@ -133,6 +140,11 @@ const SettingsAuditLogRoute = SettingsAuditLogRouteImport.update({
 const SettingsPropertyRoute = SettingsPropertyRouteImport.update({
   id: '/settings/property',
   path: '/settings/property',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsQuarantineRoute = SettingsQuarantineRouteImport.update({
+  id: '/settings/quarantine',
+  path: '/settings/quarantine',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoomTypesRoute = SettingsRoomTypesRouteImport.update({
@@ -179,9 +191,11 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof SignInRoute
   '/today': typeof TodayRoute
   '/settings/ai': typeof SettingsAiRoute
+  '/settings/ai-activity': typeof SettingsAiActivityRoute
   '/settings/ai-import': typeof SettingsAiImportRoute
   '/settings/audit-log': typeof SettingsAuditLogRoute
   '/settings/property': typeof SettingsPropertyRoute
+  '/settings/quarantine': typeof SettingsQuarantineRoute
   '/settings/room-types': typeof SettingsRoomTypesRoute
   '/settings/rooms': typeof SettingsRoomsRoute
   '/settings/security': typeof SettingsSecurityRoute
@@ -206,9 +220,11 @@ export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/today': typeof TodayRoute
   '/settings/ai': typeof SettingsAiRoute
+  '/settings/ai-activity': typeof SettingsAiActivityRoute
   '/settings/ai-import': typeof SettingsAiImportRoute
   '/settings/audit-log': typeof SettingsAuditLogRoute
   '/settings/property': typeof SettingsPropertyRoute
+  '/settings/quarantine': typeof SettingsQuarantineRoute
   '/settings/room-types': typeof SettingsRoomTypesRoute
   '/settings/rooms': typeof SettingsRoomsRoute
   '/settings/security': typeof SettingsSecurityRoute
@@ -234,9 +250,11 @@ export interface FileRoutesById {
   '/sign-in': typeof SignInRoute
   '/today': typeof TodayRoute
   '/settings/ai': typeof SettingsAiRoute
+  '/settings/ai-activity': typeof SettingsAiActivityRoute
   '/settings/ai-import': typeof SettingsAiImportRoute
   '/settings/audit-log': typeof SettingsAuditLogRoute
   '/settings/property': typeof SettingsPropertyRoute
+  '/settings/quarantine': typeof SettingsQuarantineRoute
   '/settings/room-types': typeof SettingsRoomTypesRoute
   '/settings/rooms': typeof SettingsRoomsRoute
   '/settings/security': typeof SettingsSecurityRoute
@@ -263,9 +281,11 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/today'
     | '/settings/ai'
+    | '/settings/ai-activity'
     | '/settings/ai-import'
     | '/settings/audit-log'
     | '/settings/property'
+    | '/settings/quarantine'
     | '/settings/room-types'
     | '/settings/rooms'
     | '/settings/security'
@@ -290,9 +310,11 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/today'
     | '/settings/ai'
+    | '/settings/ai-activity'
     | '/settings/ai-import'
     | '/settings/audit-log'
     | '/settings/property'
+    | '/settings/quarantine'
     | '/settings/room-types'
     | '/settings/rooms'
     | '/settings/security'
@@ -317,9 +339,11 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/today'
     | '/settings/ai'
+    | '/settings/ai-activity'
     | '/settings/ai-import'
     | '/settings/audit-log'
     | '/settings/property'
+    | '/settings/quarantine'
     | '/settings/room-types'
     | '/settings/rooms'
     | '/settings/security'
@@ -345,9 +369,11 @@ export interface RootRouteChildren {
   SignInRoute: typeof SignInRoute
   TodayRoute: typeof TodayRoute
   SettingsAiRoute: typeof SettingsAiRoute
+  SettingsAiActivityRoute: typeof SettingsAiActivityRoute
   SettingsAiImportRoute: typeof SettingsAiImportRoute
   SettingsAuditLogRoute: typeof SettingsAuditLogRoute
   SettingsPropertyRoute: typeof SettingsPropertyRoute
+  SettingsQuarantineRoute: typeof SettingsQuarantineRoute
   SettingsRoomTypesRoute: typeof SettingsRoomTypesRoute
   SettingsRoomsRoute: typeof SettingsRoomsRoute
   SettingsSecurityRoute: typeof SettingsSecurityRoute
@@ -476,6 +502,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsAiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings/ai-activity': {
+      id: '/settings/ai-activity'
+      path: '/settings/ai-activity'
+      fullPath: '/settings/ai-activity'
+      preLoaderRoute: typeof SettingsAiActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings/ai-import': {
       id: '/settings/ai-import'
       path: '/settings/ai-import'
@@ -495,6 +528,13 @@ declare module '@tanstack/react-router' {
       path: '/settings/property'
       fullPath: '/settings/property'
       preLoaderRoute: typeof SettingsPropertyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/quarantine': {
+      id: '/settings/quarantine'
+      path: '/settings/quarantine'
+      fullPath: '/settings/quarantine'
+      preLoaderRoute: typeof SettingsQuarantineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings/room-types': {
@@ -553,9 +593,11 @@ const rootRouteChildren: RootRouteChildren = {
   SignInRoute: SignInRoute,
   TodayRoute: TodayRoute,
   SettingsAiRoute: SettingsAiRoute,
+  SettingsAiActivityRoute: SettingsAiActivityRoute,
   SettingsAiImportRoute: SettingsAiImportRoute,
   SettingsAuditLogRoute: SettingsAuditLogRoute,
   SettingsPropertyRoute: SettingsPropertyRoute,
+  SettingsQuarantineRoute: SettingsQuarantineRoute,
   SettingsRoomTypesRoute: SettingsRoomTypesRoute,
   SettingsRoomsRoute: SettingsRoomsRoute,
   SettingsSecurityRoute: SettingsSecurityRoute,
