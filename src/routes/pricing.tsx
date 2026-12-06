@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SectionPage } from "@/components/pms/section-page";
+import { PricingPage } from "@/components/pms/settings/pricing-page";
+import { SettingsBoundary, SettingsLoading, SettingsError } from "@/components/pms/settings/shared";
+import { settingsOptions } from "@/lib/pms/settings-api";
+import { useWorkspace } from "@/lib/pms/store";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
@@ -19,5 +22,14 @@ export const Route = createFileRoute("/pricing")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <SectionPage title="Pricing & channels" kind="pricing" />,
+  ssr: false,
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(settingsOptions(useWorkspace.getState().propertyId)),
+  pendingComponent: SettingsLoading,
+  errorComponent: SettingsError,
+  component: () => (
+    <SettingsBoundary>
+      <PricingPage />
+    </SettingsBoundary>
+  ),
 });

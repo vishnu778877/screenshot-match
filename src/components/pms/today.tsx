@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { propertyListOptions } from "@/lib/pms/settings-api";
 import {
   Sparkles,
   ArrowUpRight,
@@ -146,7 +148,9 @@ export function AttentionPanel() {
 }
 export function ShiftPanel() {
   const propertyId = useWorkspace((s) => s.propertyId);
-  const property = properties.find((p) => p.id === propertyId) ?? properties[0];
+  const { data: propertyRecords } = useQuery({ ...propertyListOptions(), enabled: false });
+  const property =
+    (propertyRecords ?? properties).find((p) => p.id === propertyId) ?? properties[0];
   const [event, setEvent] = useState<string | null>(null);
   return (
     <section className="shift-panel">

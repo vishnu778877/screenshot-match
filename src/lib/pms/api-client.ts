@@ -4,6 +4,7 @@ export interface ProblemDetails {
   status: number;
   detail?: string;
   instance?: string;
+  errors?: Record<string, string | string[]>;
 }
 export class ApiError extends Error {
   constructor(public problem: ProblemDetails) {

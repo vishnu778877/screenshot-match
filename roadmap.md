@@ -1,9 +1,13 @@
-# Foundation
+# Settings and pricing
 
-- [x] Reference-matched shell and Today workspace
-- [x] Mock identity, properties, rooms and API helpers
-- [x] Phase-gated routes, preferences and design gallery
-- [x] Tests and desktop/mobile mock flow verification
-- [x] Staff names, roles and preferences confirmed for future real sign-in
+- [x] Property editor, mock logo upload and confirmed business-date advance
+- [x] Room type list/editor with unique codes
+- [x] Single-room create/edit/remove and filters
+- [x] Rate plan editor, derived rates, seasons and calendar preview
+- [x] Property tax with effective date
+- [x] Idempotent mock writes, field errors, tests and browser verification
+
+# External dependencies
+
 - [ ] Live OIDC validation — waiting on provider authority/client ID and the existing staff API
-- [ ] Exact Project Instructions conformance — waiting on the referenced document; phase mapping and tokens currently follow the provided brief and image
+- [ ] Exact Project Instructions conformance — referenced document unavailable; use supplied reference and Phase 0 requirements

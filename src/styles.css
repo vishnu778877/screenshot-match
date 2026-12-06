@@ -1093,3 +1093,420 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Editable property configuration, room inventory and rate planning. */
+.editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.editor-heading h2 {
+  font-size: 23px;
+  font-weight: 600;
+  margin: 5px 0 7px;
+}
+.editor-heading p {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.editor-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.editor-section {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+.editor-section h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+.editor-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 3px;
+}
+.editor-field label,
+.editor-field > label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.editor-field input,
+.editor-field textarea,
+.editor-field [role="combobox"] {
+  width: 100%;
+  min-width: 0;
+  background: var(--background);
+  box-shadow: none;
+}
+.editor-field [role="combobox"] > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.editor-field textarea {
+  margin-bottom: 8px;
+}
+.field-error {
+  font-size: 12px;
+  color: var(--destructive);
+  margin: 3px 0 6px;
+}
+.editor-savebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+}
+.logo-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin: 4px 0 26px;
+}
+.property-logo {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--secondary);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.mock-logo-url {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  word-break: break-all;
+  margin-top: 8px;
+}
+.business-date-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.business-date-heading h3 {
+  margin: 0 0 5px;
+}
+.business-date-heading p {
+  font-size: 17px;
+  font-weight: 500;
+}
+.business-date-heading > .status-chip {
+  margin-left: auto;
+}
+.business-date-action {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.editor-dialog {
+  max-width: 640px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+}
+.editor-dialog form {
+  display: grid;
+  gap: 16px;
+}
+.editor-dialog .editor-savebar {
+  margin-top: 4px;
+  padding-bottom: 0;
+}
+.amenities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.amenities legend {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.table-description {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  max-width: 260px;
+  white-space: normal;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+.room-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.date-field {
+  width: 100%;
+  justify-content: flex-start;
+  font-weight: 400;
+  box-shadow: none;
+}
+.plan-name {
+  padding: 0;
+  height: auto;
+  color: var(--foreground);
+  font-size: 13px;
+}
+.selected-plan {
+  background: var(--muted);
+}
+.selected-plan td:first-child {
+  border-left: 2px solid var(--primary);
+  padding-left: 10px;
+}
+.calendar-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.calendar-title h3 {
+  font-size: 18px;
+  margin: 5px 0 0;
+}
+.calendar-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.calendar-toolbar > .editor-field {
+  max-width: 230px;
+  flex: 1;
+}
+.month-navigation {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.month-navigation strong {
+  font-size: 13px;
+  min-width: 118px;
+  text-align: center;
+}
+.price-calendar {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.price-weekdays,
+.price-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.price-weekdays {
+  background: var(--muted);
+}
+.price-weekdays span {
+  padding: 11px 6px;
+  text-align: center;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.price-day,
+.price-day-blank {
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  height: 80px;
+}
+.price-day {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  gap: 2px;
+  padding: 10px;
+  font-size: 12px;
+  white-space: normal;
+}
+.price-day:nth-child(7n),
+.price-day-blank:nth-child(7n) {
+  border-right: 0;
+}
+.price-day.is-weekend {
+  background: var(--muted);
+}
+.price-day.has-override {
+  background: var(--secondary);
+}
+.price-day:disabled {
+  opacity: 1;
+  color: var(--foreground);
+}
+.price-day-number {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.price-day strong {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.price-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  position: absolute;
+  right: 8px;
+  top: 13px;
+  background: var(--primary);
+}
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin: 14px 0 24px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.calendar-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+}
+.legend-default {
+  background: var(--muted);
+}
+.legend-override {
+  background: var(--secondary);
+}
+.policy-note {
+  padding: 16px 18px;
+  border-left: 2px solid var(--primary);
+  background: var(--muted);
+}
+.policy-note strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.policy-note p {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+.season-summary {
+  background: var(--copilot-surface);
+  color: var(--copilot);
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.season-summary svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+@media (max-width: 1250px) {
+  .room-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .price-day {
+    padding: 8px 5px;
+    height: 68px;
+  }
+  .price-day strong {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .editor-heading {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .editor-heading h2 {
+    font-size: 21px;
+  }
+  .editor-grid {
+    gap: 16px;
+  }
+  .business-date-heading {
+    flex-wrap: wrap;
+  }
+  .business-date-heading > .status-chip {
+    margin-left: 0;
+  }
+  .business-date-action {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .calendar-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .calendar-toolbar > .editor-field {
+    max-width: none;
+  }
+  .month-navigation {
+    justify-content: space-between;
+  }
+  .calendar-title {
+    flex-wrap: wrap;
+  }
+  .price-day {
+    height: 60px;
+    padding: 6px 3px;
+  }
+  .price-day strong {
+    font-size: 9px;
+  }
+  .price-day-number {
+    font-size: 10px;
+  }
+  .price-weekdays span {
+    padding: 9px 2px;
+  }
+  .editor-savebar {
+    flex-wrap: wrap;
+  }
+  .editor-dialog {
+    width: calc(100% - 24px);
+  }
+}
+@media (max-width: 480px) {
+  .editor-grid {
+    grid-template-columns: 1fr;
+  }
+  .room-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .room-filters .editor-field label {
+    font-size: 11px;
+  }
+}

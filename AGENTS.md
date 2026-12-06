@@ -38,3 +38,5 @@ use the editor.
 - Enable future-phase navigation through `features.ts` without removing route files; phase flags must control discoverability, not route registration.
 - Keep OIDC browser-only and dynamically loaded, and obtain real staff permissions from `/api/v1/me`; mock role choices must never authorize a real service.
 - Use in-memory Zustand for preview interactions and preferences; no live hotel records are changed by preview actions.
+- Keep settings records in a property-scoped MSW store, with shared Zod schemas and idempotency replay; mock edits must read back through the same API as live-mode edits.
+- Load editable settings through TanStack Query and invalidate property-scoped data after mutations; calendar prices are computed by the mock endpoint, not duplicated in the UI.

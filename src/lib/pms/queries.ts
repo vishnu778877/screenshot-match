@@ -3,7 +3,7 @@ import { apiClient } from "./api-client";
 import { users, type Role, type Staff } from "@/mocks/fixtures";
 let mocksReady: Promise<unknown> | undefined;
 export const useMocks = () => import.meta.env["VITE_USE_MOCKS"] !== "false";
-async function startMocks() {
+export async function startMocks() {
   mocksReady ??= import("@/mocks/browser").then(({ worker }) =>
     worker.start({ onUnhandledRequest: "bypass", quiet: true }),
   );

@@ -47,6 +47,7 @@ import { properties, users } from "@/mocks/fixtures";
 import { navigation, type NavigationItem } from "./navigation";
 import { isFeatureEnabled } from "@/lib/pms/features";
 import { CopilotPanel } from "./copilot";
+import { propertyListOptions } from "@/lib/pms/settings-api";
 export function AppShell({ children }: { children: ReactNode }) {
   const s = useWorkspace();
   const location = useLocation();
@@ -67,8 +68,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     ...meOptions(s.role),
     enabled: hydrated && !s.signedOut && (useMocks() || realReady),
   });
-  const property = properties.find((p) => p.id === s.propertyId);
-  const allowedProperties = properties.filter((p) => user?.propertyIds.includes(p.id));
+  const { data: propertyRecords } = useQuery({
+    ...propertyListOptions(),
+    enabled: hydrated && !s.signedOut && (useMocks() || realReady),
+  });
+  const currentProperties = propertyRecords ?? properties;
+  const property = currentProperties.find((p) => p.id === s.propertyId);
+  const allowedProperties = currentProperties.filter((p) => user?.propertyIds.includes(p.id));
   useEffect(() => {
     setHydrated(true);
   }, []);
